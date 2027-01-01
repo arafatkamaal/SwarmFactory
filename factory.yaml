@@ -1,0 +1,39 @@
+version: "1"
+name: SwarmFactory-factory
+description: Autonomous feature factory for SwarmFactory
+macro: feature
+target:
+  repo: .
+  baseBranch: main
+  worktreeDir: .factory/worktrees
+sandbox:
+  mode: local
+  image: node:20-bookworm-slim
+  network: none
+intake:
+  provider: local-queue
+  labels:
+    - auto-build
+  pollIntervalSec: 60
+harness:
+  provider: mock
+  modelRouting:
+    triage: fast
+    implement: frontier
+    review: frontier
+verification:
+  autoDetect: true
+  commands:
+    lint: uv run ruff check .
+    test: uv run pytest
+  holdoutDir: null
+  llmJudge: false
+guardrails:
+  autonomy: pr-review
+  maxRepairAttempts: 3
+  maxTokensPerTicket: 250000
+  maxMinutesPerTicket: 30
+  allowedPaths: []
+  blockedPaths:
+    - .env*
+    - "**/*secret*"

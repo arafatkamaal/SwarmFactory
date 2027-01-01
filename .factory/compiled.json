@@ -1,0 +1,79 @@
+{
+  "compiledAt": "2027-01-01T11:40:00.615Z",
+  "spec": {
+    "version": "1",
+    "name": "SwarmFactory-factory",
+    "description": "Autonomous feature factory for SwarmFactory",
+    "macro": "feature",
+    "target": {
+      "repo": ".",
+      "baseBranch": "main",
+      "worktreeDir": ".factory/worktrees"
+    },
+    "sandbox": {
+      "mode": "local",
+      "image": "node:20-bookworm-slim",
+      "network": "none"
+    },
+    "intake": {
+      "provider": "local-queue",
+      "labels": [
+        "auto-build"
+      ],
+      "pollIntervalSec": 60
+    },
+    "harness": {
+      "provider": "mock",
+      "modelRouting": {
+        "triage": "fast",
+        "implement": "frontier",
+        "review": "frontier"
+      }
+    },
+    "verification": {
+      "autoDetect": true,
+      "commands": {
+        "lint": "uv run ruff check .",
+        "test": "uv run pytest"
+      },
+      "holdoutDir": null,
+      "llmJudge": false
+    },
+    "guardrails": {
+      "autonomy": "pr-review",
+      "maxRepairAttempts": 3,
+      "maxTokensPerTicket": 250000,
+      "maxMinutesPerTicket": 30,
+      "allowedPaths": [],
+      "blockedPaths": [
+        ".env*",
+        "**/*secret*"
+      ]
+    }
+  },
+  "repoProfile": {
+    "repoPath": "/Users/kamaal/Workarea/Antigravity/SwarmFactory",
+    "language": "python",
+    "packageManager": "uv",
+    "baseBranch": "main",
+    "detectedCommands": {
+      "test": "uv run pytest",
+      "lint": "uv run ruff check ."
+    },
+    "hasGitHubWorkflows": false
+  },
+  "states": [
+    "INTAKE",
+    "SPEC",
+    "PLAN",
+    "IMPLEMENT",
+    "VERIFY",
+    "PR",
+    "DONE"
+  ],
+  "resolvedCommands": {
+    "lint": "uv run ruff check .",
+    "test": "uv run pytest"
+  },
+  "promptsDir": "/Users/kamaal/Workarea/Antigravity/SwarmFactory/.factory/prompts"
+}
