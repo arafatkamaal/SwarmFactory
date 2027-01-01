@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+.swarm/
+.factory/state/
+.factory/worktrees/
+.DS_Store
